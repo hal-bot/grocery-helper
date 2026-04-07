@@ -1,0 +1,50 @@
+# Secrets and credentials - NEVER commit these
+.env
+credentials.json
+token.json
+service_account.json
+
+# Ingredient log contains store URLs that could reveal PII
+ingredient_log.json
+
+# Store config may contain PII (store location, etc.)
+store_config.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+develop-eggs/
+.installed.cfg
+lib/
+lib64/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Playwright
+playwright-report/
+test-results/

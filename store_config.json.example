@@ -1,0 +1,32 @@
+{
+  "_comment": "Copy this file to store_config.json and fill in the CSS selectors / XPaths for your specific grocery store. store_config.json is listed in .gitignore.",
+
+  "login": {
+    "login_url": "",
+    "username_selector": "input[type='email'], input[name='email'], input[id*='user']",
+    "password_selector": "input[type='password']",
+    "submit_selector": "button[type='submit'], input[type='submit']",
+    "logged_in_indicator": ""
+  },
+
+  "search": {
+    "search_url_template": "",
+    "search_box_selector": "input[type='search'], input[placeholder*='search' i]",
+    "search_submit_selector": "",
+    "result_item_selector": "",
+    "result_name_selector": "",
+    "result_url_attribute": "href",
+    "no_results_selector": ""
+  },
+
+  "product_page": {
+    "add_to_cart_selector": "button[aria-label*='add' i], button[id*='add-to-cart' i]",
+    "quantity_selector": "",
+    "product_name_selector": ""
+  },
+
+  "cart": {
+    "cart_url": "",
+    "cart_item_count_selector": ""
+  }
+}
