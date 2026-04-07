@@ -6,7 +6,7 @@ Usage::
     python grocery_helper.py
 
 The script:
-  1. Reads your grocery list from Google Sheets.
+  1. Reads your grocery list from a Google Doc.
   2. Opens a browser and logs into your configured grocery store.
   3. For each ingredient:
      - Checks the local ingredient cache for a previously found product URL.
@@ -28,9 +28,9 @@ import logging
 import sys
 
 from grocery.config import Config
+from grocery.docs import DocsClient
 from grocery.ingredient_log import IngredientLog
 from grocery.notifier import notify
-from grocery.sheets import SheetsClient
 from grocery.store import StoreClient
 
 # ── logging ───────────────────────────────────────────────────────────────────
@@ -109,13 +109,13 @@ async def main() -> int:
     # ── load ingredient cache ─────────────────────────────────────────────────
     ingredient_log = IngredientLog(config.ingredient_log_file)
 
-    # ── fetch grocery list from Google Sheets ─────────────────────────────────
-    log.info("Fetching grocery list from Google Sheets…")
+    # ── fetch grocery list from Google Doc ───────────────────────────────────
+    log.info("Fetching grocery list from Google Doc…")
     try:
-        sheets = SheetsClient(config)
-        groceries = sheets.get_grocery_list()
+        docs = DocsClient(config)
+        groceries = docs.get_grocery_list()
     except Exception as exc:
-        print(f"Failed to read Google Sheet: {exc}", file=sys.stderr)
+        print(f"Failed to read Google Doc: {exc}", file=sys.stderr)
         return 1
 
     if not groceries:

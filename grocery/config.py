@@ -25,10 +25,9 @@ def _require(key: str) -> str:
 class Config:
     """All runtime configuration, loaded from environment variables."""
 
-    # ── Google Sheets ────────────────────────────────────────────────────────
+    # ── Google Docs ──────────────────────────────────────────────────────────
     credentials_file: str
-    sheet_id: str
-    sheet_range: str
+    doc_id: str
 
     # ── Grocery store ────────────────────────────────────────────────────────
     store_url: str
@@ -48,8 +47,7 @@ class Config:
 
     def __init__(self) -> None:
         self.credentials_file = _require("GOOGLE_CREDENTIALS_FILE")
-        self.sheet_id = _require("GOOGLE_SHEET_ID")
-        self.sheet_range = os.getenv("GOOGLE_SHEET_RANGE", "Sheet1!A:A")
+        self.doc_id = _require("GOOGLE_DOC_ID")
 
         self.store_url = _require("STORE_URL")
         self.store_username = _require("STORE_USERNAME")
